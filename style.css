@@ -398,8 +398,7 @@ body {
     max-width: 96vw;
   }
 
-  .window-img-well img
-  .window-img-well video{
+  .window-img-well img {
     max-height: 64vh;
   }
 }
