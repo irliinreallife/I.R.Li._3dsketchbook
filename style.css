@@ -265,8 +265,7 @@ body {
   background: #ffffff;
 }
 
-.window-img-well
-.window-img-well video{
+.window-img-well {
   background: radial-gradient(circle at 50% 40%, #fffdfc 0%, #f7dce3 100%);
   border: 2px inset #ffffff;
   padding: 6px;
@@ -276,6 +275,14 @@ body {
   overflow: hidden;
 }
 
+.window-img-well img {
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border: 2px ridge #ffffff;
+  box-shadow: 0 6px 20px rgba(138, 82, 100, 0.25);
+}
 
 /* Caja de Descripción del Proyecto */
 .window-desc-box {
@@ -363,8 +370,7 @@ body {
     cursor: pointer;
   }
 
-  .collage-item img
-  .collage-item video{
+  .collage-item img {
     width: 100% !important;
     height: auto !important;
     object-fit: contain !important;
@@ -392,14 +398,7 @@ body {
     max-width: 96vw;
   }
 
-  .window-img-well img
-  .window-img-well video{
+  .window-img-well img {
     max-height: 64vh;
   }
-  video {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
 }
