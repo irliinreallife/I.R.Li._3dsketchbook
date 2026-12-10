@@ -123,13 +123,6 @@ function enlargeRender(element) {
   document.getElementById('lb-description').textContent = desc;
 
   document.getElementById('lightbox').style.display = 'flex';
-  
-    const lbImg = document.getElementById('lb-img');
-  const lbVideo = document.getElementById('lb-video');
-  lbImg.style.display = videoSrc ? 'none' : 'block';
-  lbVideo.style.display = videoSrc ? 'block' : 'none';
-  lbVideo.src = videoSrc;
-
 }
 
 // 4. Cerrar visor
