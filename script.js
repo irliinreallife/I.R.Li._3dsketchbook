@@ -109,50 +109,28 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-//function enlargeRender(element) {
+// 3. Abrir Ventana Central Ampliada con Descripción
+function enlargeRender(element) {
   const img = element.querySelector('img');
   const imgSrc = img ? img.src : '';
-  const video = element.querySelector('video');
-  const videoSrc = video ? (video.currentSrc || video.src) : '';
-
   const title = element.getAttribute('data-title') || 'RENDER_3D.PNG';
   const software = element.getAttribute('data-software') || 'Blender 5.2 • Octane Render';
   const desc = element.getAttribute('data-desc') || 'Proyecto 3D modelado y renderizado.';
 
-  const lbImg = document.getElementById('lb-img');
-  let lbVideo = document.getElementById('lb-video');
-
-  if (videoSrc) {
-    if (!lbVideo) {
-      lbVideo = document.createElement('video');
-      lbVideo.id = 'lb-video';
-      lbVideo.autoplay = true;
-      lbVideo.loop = true;
-      lbVideo.muted = true;
-      lbVideo.playsInline = true;
-      lbImg.parentNode.appendChild(lbVideo);
-    }
-    lbImg.style.display = 'none';
-    lbVideo.style.display = 'block';
-    lbVideo.src = videoSrc;
-    lbVideo.load();
-    lbVideo.play();
-  } else {
-    if (lbVideo) {
-      lbVideo.style.display = 'none';
-      lbVideo.pause();
-    }
-    lbImg.style.display = 'block';
-    lbImg.src = imgSrc;
-  }
-
+  document.getElementById('lb-img').src = imgSrc;
   document.getElementById('lb-filename').textContent = `✦ ${title} ✦`;
   document.getElementById('lb-software').textContent = software;
   document.getElementById('lb-description').textContent = desc;
 
   document.getElementById('lightbox').style.display = 'flex';
-}
+  
+    const lbImg = document.getElementById('lb-img');
+  const lbVideo = document.getElementById('lb-video');
+  lbImg.style.display = videoSrc ? 'none' : 'block';
+  lbVideo.style.display = videoSrc ? 'block' : 'none';
+  lbVideo.src = videoSrc;
 
+}
 
 // 4. Cerrar visor
 function closeLightbox(event) {
