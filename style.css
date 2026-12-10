@@ -372,7 +372,8 @@ body {
     cursor: pointer;
   }
 
-  .collage-item img {
+  .collage-item img
+  .collage-item video{
     width: 100% !important;
     height: auto !important;
     object-fit: contain !important;
@@ -404,4 +405,10 @@ body {
   .window-img-well video{
     max-height: 64vh;
   }
+  video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 }
