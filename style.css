@@ -1,0 +1,404 @@
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #fdf2f0;
+  color: #6b4250;
+  font-family: 'Times New Roman', Times, serif;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* Tipografía Grabada en Relieve (Engraved Letterpress) */
+.engraved-brand, .engraved-title-text, .engraved-heading {
+  font-family: 'Cinzel', serif;
+  color: #633947;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 1px rgba(99, 57, 71, 0.25);
+  letter-spacing: 1.5px;
+}
+
+.engraved-subtext {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #784858;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.engraved-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.3rem;
+  color: #8c5265;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Barra Superior Rosa Pastel Cremita */
+.engraved-os-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #fffaf7 0%, #f7dce3 50%, #ecc4d0 100%);
+  border-bottom: 2px ridge #ffffff;
+  box-shadow: 0 3px 12px rgba(145, 92, 109, 0.22);
+  padding: 5px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+}
+
+.os-left, .os-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.celestial-star {
+  color: #ffffff;
+  text-shadow: 0 0 6px #d4839c;
+  font-size: 0.95rem;
+}
+
+.engraved-menu a, .social-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b4250;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  margin-right: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  transition: 0.15s;
+}
+
+.engraved-menu a:hover, .engraved-menu a.active, .social-links a:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 1px 1px 2px rgba(138, 82, 100, 0.25);
+}
+
+.engraved-clock {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  background: #fff7f5;
+  color: #784858;
+  padding: 1px 7px;
+  border: 1px inset #e0a8b9;
+  letter-spacing: 1px;
+}
+
+/* Encaje Crema Superior */
+.cream-lace-strip {
+  position: fixed;
+  top: 33px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  z-index: 99;
+  background-image: radial-gradient(circle at 7px 7px, rgba(255, 250, 247, 0.95) 4px, transparent 5px);
+  background-size: 14px 14px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(156, 98, 117, 0.3));
+}
+
+/* LIENZO EN MOSAICO ORDENADO (4 Columnas en Compu) */
+.collage-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin-top: 40px;
+  padding: 28px 32px 60px;
+  background: radial-gradient(circle at 50% 45%, #fff9f5 0%, #fae3e8 55%, #f2ced8 100%);
+  background-image: 
+    linear-gradient(rgba(196, 128, 149, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 128, 149, 0.12) 1px, transparent 1px);
+  background-size: 55px 55px;
+  column-count: 4;
+  column-gap: 18px;
+  overflow-x: hidden;
+}
+
+/* Marca de agua grabada en el fondo */
+.bg-engraved-watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+.bg-engraved-watermark h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.6rem;
+  letter-spacing: 6px;
+  color: #dfb2c0;
+  text-shadow: 0 1px 1px #ffffff, 0 -1px 1px rgba(120, 72, 88, 0.35);
+}
+
+.bg-engraved-watermark p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.85rem;
+  color: #b87b8e;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+/* CADA IMAGEN EN SU COLUMNA (Con !important para anular estilos viejos en línea) */
+.collage-item {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  margin-bottom: 18px;
+  break-inside: avoid;
+  display: inline-block;
+  cursor: grab;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  border: 2px solid transparent;
+  touch-action: none;
+  z-index: 2;
+}
+
+/* Clase especial que activa el JS cuando agarras una foto para moverla */
+.collage-item.is-detached {
+  position: absolute !important;
+  margin: 0 !important;
+  cursor: grabbing;
+}
+
+.collage-item img {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  box-shadow: 0 10px 25px rgba(138, 82, 100, 0.25);
+  pointer-events: none;
+}
+
+.collage-item:hover {
+  border: 2px ridge #ffffff;
+  box-shadow: 0 0 25px rgba(224, 152, 175, 0.75);
+}
+
+/* VISOR CENTRAL AMPLIADO (LIGHTBOX VENTANA ROSA CREMA BISELADA) */
+.lightbox-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 220, 227, 0.78);
+  backdrop-filter: blur(7px);
+  z-index: 300;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pastel-engraved-window {
+  background: linear-gradient(135deg, #fffaf7 0%, #f5d3dd 50%, #fcebe8 100%);
+  border: 3px solid #ffffff;
+  border-radius: 7px;
+  padding: 6px;
+  width: 92vw;
+  max-width: 820px;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 
+    0 20px 50px rgba(138, 82, 100, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.95);
+  animation: popCenter 0.24s cubic-bezier(0.17, 0.89, 0.32, 1.27);
+  user-select: text;
+}
+
+@keyframes popCenter {
+  from { transform: scale(0.86); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.window-title-bar {
+  background: linear-gradient(90deg, #e8b7c6 0%, #fce3e9 50%, #e8b7c6 100%);
+  border: 1px solid #ffffff;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.window-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.window-controls span, .close-btn {
+  display: inline-block;
+  background: linear-gradient(180deg, #fffaf7 0%, #f0c2d0 100%);
+  color: #633947;
+  border: 1.5px outset #ffffff;
+  width: 18px;
+  height: 18px;
+  text-align: center;
+  line-height: 14px;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background: #ffffff;
+}
+
+.window-img-well {
+  background: radial-gradient(circle at 50% 40%, #fffdfc 0%, #f7dce3 100%);
+  border: 2px inset #ffffff;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.window-img-well img {
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border: 2px ridge #ffffff;
+  box-shadow: 0 6px 20px rgba(138, 82, 100, 0.25);
+}
+
+/* Caja de Descripción del Proyecto */
+.window-desc-box {
+  background: rgba(255, 250, 247, 0.85);
+  border: 1px inset #ffffff;
+  margin-top: 6px;
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #633947;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.window-footer-bar {
+  background: linear-gradient(180deg, #fcebe8 0%, #f2cad6 100%);
+  border: 1px inset #ffffff;
+  margin-top: 6px;
+  padding: 5px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Modal Info / Contact */
+.info-window {
+  max-width: 450px;
+}
+
+.info-well {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fae3e8 60%, #f0c2d0 100%);
+  border: 2px inset #ffffff;
+  padding: 24px;
+  text-align: center;
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+/* Vista Mosaico en Teléfono sin espacios vacíos */
+@media (max-width: 768px) {
+  .engraved-os-bar {
+    flex-direction: column;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+
+  .os-left, .os-right {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .engraved-brand {
+    font-size: 0.72rem;
+  }
+
+  .cream-lace-strip {
+    top: 112px;
+  }
+
+  /* Cambiamos column-count por grid de 2 columnas para eliminar huecos */
+  .collage-canvas {
+    margin-top: 122px;
+    padding: 16px 12px 45px;
+    min-height: 100vh;
+    width: 100vw;
+    column-count: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  /* Cada imagen ocupa exactamente su celda sin recortarse ni dejar espacios */
+  .collage-item {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 0 !important;
+    display: block;
+    cursor: pointer;
+  }
+
+  .collage-item img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  .bg-engraved-watermark {
+    width: 90%;
+  }
+
+  .bg-engraved-watermark h1 {
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+  }
+
+  .bg-engraved-watermark p {
+    font-size: 1.2rem;
+  }
+
+  .lightbox-backdrop {
+    padding: 10px;
+  }
+
+  .pastel-engraved-window {
+    width: 96vw;
+    max-width: 96vw;
+  }
+
+  .window-img-well img {
+    max-height: 64vh;
+  }
+}

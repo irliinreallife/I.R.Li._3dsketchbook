@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!-- Barra Superior Rosa Pastel Cremita con Enlaces Reales -->
+<header class="engraved-os-bar">
+  <div class="os-left">
+    <span class="celestial-star">☘︎</span>
+    <strong class="engraved-brand">IRLI_IN_REAL_LIFE ⚚ 3D SKETCHBOOK</strong>
+    <nav class="engraved-menu">
+      <a href="#" class="active">3D</a>
+      <a href="#" onclick="openInfoModal('info')">Information</a>
+      <a href="#" onclick="openInfoModal('contact')">Contact</a>
+    </nav>
+  </div>
+  <div class="os-right">
+    <div class="social-links">
+      <!-- Cambia los enlaces dentro de href="..." por tus URLs reales -->
+      <a href="https://www.instagram.com/polvoraloca/" target="_blank" rel="noopener noreferrer">✧ INSTAGRAM</a>
+      <a href="https://www.tiktok.com/@irli_in_real_life" target="_blank" rel="noopener noreferrer">✧ TIKTOK</a>
+      <a href="https://x.com/irli_inreallife" target="_blank" rel="noopener noreferrer">✧ X</a>
+       <a href="https://vgen.co/irli" target="_blank" rel="noopener noreferrer">✧ Vgen</a>
+       
+    </div>
+    <span class="engraved-clock" id="clock">12:58:00 AM</span>
+  </div>
+</header>
+
+<!-- Encaje Crema Superior -->
+<div class="cream-lace-strip"></div>
+
+<!-- LIENZO DE COLLAGE ARRASTRABLE -->
+<main class="collage-canvas" id="collage-area">
+  
+  <div class="bg-engraved-watermark">
+    <h1>THE ESOTERICAL ARCHIVE</h1>
+    <p>.~* drag to arrange • click to inspect *~.</p>
+  </div>
+
+  <!-- Fresita -->
+  <div class="collage-item" style="top: 2%; left: 5%; width: 395px; z-index: 2;"
+       data-title="The strawberry of Eden."
+       data-software="Blender • Octane Render"
+       data-desc="I did modeling, shaders, and rendering of the stick and the strawberry. It was a shader practice exercise using subsurface scattering.">
+    <img src="https://i.postimg.cc/13TSFSKT/fresita-render5.png" alt="Render 1" draggable="false">
+  </div>
+
+  <!-- Grimes Sword -->
+  <div class="collage-item" style="top: 3%; left: 27%; width: 370px; z-index: 3;"
+       data-title="Grimes' romantic sword."
+       data-software="Blender • Octane Render"
+       data-desc="I was inspired by an image I saw on Pinterest that reminded me a bit of Grimes. The execution of this piece was designed with her in mind.">
+    <img src="https://i.postimg.cc/yNkTNPRS/espada-render1.png" alt="Render 2" draggable="false">
+  </div>
+
+  <!-- Flyer frutiger -->
+  <div class="collage-item" style="top: 2%; left: 48%; width: 400px; z-index: 4;"
+       data-title="Flyer for the future."
+       data-software="Blender • Blenderkit • Cycles • Illustrator "
+       data-desc="I've always wanted to make a flyer for a rave, festival or concert, and I wanted to put it into practice.">
+    <img src="https://i.postimg.cc/mkMzmg5B/future4.png" alt="Render 3" draggable="false">
+  </div>
+
+  <!-- Evelynns Blood Cocktail -->
+  <div class="collage-item" style="top: 63%; right: 69%; width: 250px; z-index: 5;"
+       data-title="Evelynn's Blood Cocktail."
+       data-software="ZBrush • Blender • Octane"
+       data-desc="Modeling, shaders, and rendering. I was heavily inspired by Evelynn from K/DA in the Firestarter music video for this one.">
+    <img src="https://i.postimg.cc/D0B024sM/copa10.png" alt="Render 4" draggable="false">
+  </div>
+  <!-- The Herald on the beach -->
+  <div class="collage-item" style="top: 63%; right: 69%; width: 250px; z-index: 5;"
+       data-title="The Herald on the Beach."
+       data-software="ZBrush • Blender • Octane"
+       data-desc="Render I made thinking it could be a cover for a Travis Scott single or album. Based on The Herald of Galactus.">
+    <img src="https://i.postimg.cc/yYRHqKRL/travis-cuatro.png" alt="Render 4" draggable="false">
+  </div>
+
+  <!--Zbrush Practice-->
+  <div class="collage-item" style="top: 40%; left: 2%; width: 450px; z-index: 2;"
+       data-title="Zbrush Practice"
+       data-software="Zbrush"
+       data-desc="A princess I designed to practice in ZBrush. Organic sculpting.">
+    <img src="https://i.postimg.cc/pybGLyHr/unnamed.png" alt="Render 5" draggable="false">
+  </div>
+   <!-- Candy Ring
+  -->
+  <div class="collage-item" style="top: 10%; left: 70%; width: 500px; z-index: 2;"
+       data-title="Candy Ring and Ants"
+       data-software="Blender • Octane"
+       data-desc="Modeling, shaders, and rendering. I wanted to practice making a shader for a candy that would look unique.">
+    <img src="https://i.postimg.cc/Wz6pmy4J/candy.png" alt="Render 5" draggable="false">
+  </div>
+   <!-- Rude
+  -->
+  <div class="collage-item" style="top: 30%; left: 50%; width: 400px; z-index: 2;"
+       data-title="Rude:Single cover"
+       data-software="Blender • Octane"
+       data-desc="I made this single cover, inspired by the song -Rude- by the kpop group -Hearts2Hearts-.">
+    <img src="https://i.postimg.cc/YqpKYqLJ/rude-rendermate.png" alt="Render 5" draggable="false">
+  </div>
+   <!-- Pinkpantheress in the Sky
+  -->
+  <div class="collage-item" style="top: 50%; left: 30%; width: 400px; z-index: 2;"
+       data-title="PinkPantheress in the Sky"
+       data-software="Blender • Cycles • Photoshop"
+       data-desc="Digital photo editing and manipulation. The floating liquid was added by me.">
+    <img src="https://i.postimg.cc/Y96bTMVQ/pinkprueba3-copy.png" alt="Render 5" draggable="false">
+  </div>
+   <!-- Final Fantasy 13 Poster
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="Final Fantasy XIII Poster"
+       data-software="Blender  • Cycles • Illustrator "
+       data-desc="Poster I designed for the Final Fantasy 13 video game.">
+    <img src="https://i.postimg.cc/sgt2Nr5V/fantasia5png-copy.png" alt="Render 5" draggable="false">
+  </div>
+   <!-- knight helmet
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="Knight Helmet"
+       data-software="Zbrush • Maya  • Substance 3D Painter  • Unreal Engine  "
+       data-desc="Knight's helmet that I made using several programs. I sculpted it in ZBrush, did the retopology in Maya, then textured my UVs in Substance, and finally rendered it in Unreal.">
+    <img src="https://i.postimg.cc/rsyjFpQ3/unnamed-(1).png" alt="Render 5" draggable="false">
+  </div>
+   <!-- The Strawberry of Eden_Zoom
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="The Strawberry of Eden:Zoom"
+       data-software="Blender • Octane Render"
+       data-desc="Zoom in on the details of my work -The Strawberry of Eden-.">
+    <img src="https://i.postimg.cc/QNPKMt4x/fresita-render6.png" alt="Render 5" draggable="false">
+  </div>
+  <!-- Wrought iron heart fence
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="Wrought iron heart fence"
+       data-software="Blender • Octane Render"
+       data-desc="Wrought iron heart fence that I made in Blender to experiment with curves.">
+    <img src="https://i.postimg.cc/kgh19bbK/fierros-ornamentales2.png" alt="Render 5" draggable="false">
+  </div>
+ <!--Irielle
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="Irielle"
+       data-software="Zbrush • Maya  • Substance 3D Painter  • Xgen  • Unreal Engine  "
+       data-desc="Irielle is a character I created during my semester of Concentration in 3D sculpting. I did the character design, sculpted her, did the retopology, textured her, made the hair in Xgen, and finally produced the renders in Unreal Engine.">
+    <img src="https://i.postimg.cc/9M2GjmJP/Highres-Screenshot00015.png" alt="Render 5" draggable="false">
+  </div>
+<!-- Heaven Knows by Pinkpantheress
+  -->
+  <div class="collage-item" style="top: 66%; left: 3%; width: 230px; z-index: 2;"
+       data-title="Heaven Knows by Pinkpantheress"
+       data-software="Blender • Blenderkit • Cycles"
+       data-desc="Concept for a Pinkpantheress album cover.">
+    <img src="https://i.postimg.cc/4yT2qRhP/pinkpantheress-heavenknows2.png" alt="Render 5" draggable="false">
+  </div>
+
+</main>
+
+<!-- VISOR CENTRAL AMPLIADO CON DESCRIPCIÓN -->
+<div class="lightbox-backdrop" id="lightbox" onclick="closeLightbox(event)">
+  <div class="pastel-engraved-window" onclick="event.stopPropagation()">
+    
+    <!-- Barra de título -->
+    <div class="window-title-bar">
+      <span id="lb-filename" class="engraved-title-text">✦ RENDER_PREVIEW.PNG ✦</span>
+      <div class="window-controls">
+        <span>_</span><span>□</span><button class="close-btn" onclick="forceCloseLightbox()">×</button>
+      </div>
+    </div>
+
+    <!-- Imagen Agrandada al Centro -->
+    <div class="window-img-well">
+      <img id="lb-img" src="" alt="Expanded Render">
+    </div>
+
+    <!-- Caja de Descripción Grabada -->
+    <div class="window-desc-box">
+      <p id="lb-description">Aquí aparecerá la descripción detallada de tu render.</p>
+    </div>
+
+    <!-- Pie de ventana -->
+    <div class="window-footer-bar">
+      <span id="lb-software" class="engraved-subtext">Blender 5.2 • Octane Render</span>
+      <span class="engraved-script">.~* angel on the web *~.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para Information y Contact -->
+<div class="lightbox-backdrop" id="info-modal" onclick="closeInfoModal(event)">
+  <div class="pastel-engraved-window info-window" onclick="event.stopPropagation()">
+    <div class="window-title-bar">
+      <span id="info-title" class="engraved-title-text">✦ INFORMATION.TXT ✦</span>
+      <div class="window-controls">
+        <button class="close-btn" onclick="document.getElementById('info-modal').style.display='none'">×</button>
+      </div>
+    </div>
+    <div class="info-well" id="info-body"></div>
+  </div>
+</div>
