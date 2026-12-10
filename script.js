@@ -113,6 +113,9 @@ window.addEventListener('DOMContentLoaded', () => {
 function enlargeRender(element) {
   const img = element.querySelector('img');
   const imgSrc = img ? img.src : '';
+  const video = element.querySelector('video');
+  const videoSrc = video ? video.src : '';
+
   const title = element.getAttribute('data-title') || 'RENDER_3D.PNG';
   const software = element.getAttribute('data-software') || 'Blender 5.2 • Octane Render';
   const desc = element.getAttribute('data-desc') || 'Proyecto 3D modelado y renderizado.';
