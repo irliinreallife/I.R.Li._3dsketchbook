@@ -276,15 +276,6 @@ body {
   overflow: hidden;
 }
 
-.window-img-well img
-.window-img-well video{
-  width: auto;
-  max-width: 100%;
-  max-height: 68vh;
-  object-fit: contain;
-  border: 2px ridge #ffffff;
-  box-shadow: 0 6px 20px rgba(138, 82, 100, 0.25);
-}
 
 /* Caja de Descripción del Proyecto */
 .window-desc-box {
